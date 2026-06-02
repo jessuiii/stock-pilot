@@ -1,0 +1,91 @@
+// Shared styles for the auth card forms (login / forgot / reset / change).
+:host {
+  display: block;
+}
+
+.form-head {
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form mat-form-field {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 12px;
+}
+
+.link {
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.submit {
+  height: 46px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.submit mat-spinner {
+  margin: 0 auto;
+}
+
+.form-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mat-sys-error) 12%, transparent);
+  color: var(--mat-sys-error);
+  font-size: 0.88rem;
+
+  mat-icon {
+    flex: 0 0 auto;
+  }
+}
+
+.form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #2e7d32 12%, transparent);
+  color: #2e7d32;
+  font-size: 0.9rem;
+}
+
+.form-foot {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--mat-sys-on-surface-variant);
+}

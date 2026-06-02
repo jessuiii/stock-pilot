@@ -1,0 +1,25 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: min(460px, 80vw);
+  padding-top: 6px;
+}
+
+.form mat-form-field {
+  width: 100%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.active-toggle {
+  margin: 8px 0 4px;
+}
+
+mat-dialog-actions button mat-spinner {
+  margin: 0 auto;
+}

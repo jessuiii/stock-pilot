@@ -1,0 +1,19 @@
+# Root-level ignores (api/ and web/ have their own .gitignore too)
+.DS_Store
+*.log
+
+# Editor / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Node (safety net; web/.gitignore covers most)
+node_modules/
+
+# Build output
+/web/dist/
+/api/public/build/
+
+# Local preview server config is fine to keep; logs are not
+.claude/*.log

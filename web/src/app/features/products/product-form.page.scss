@@ -1,0 +1,37 @@
+@use '../../../styles/auth-forms';
+
+.card {
+  max-width: 760px;
+  padding: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+}
+
+.col-span {
+  grid-column: 1 / -1;
+}
+
+.grid mat-form-field {
+  width: 100%;
+}
+
+.toggle {
+  padding: 8px 0 16px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

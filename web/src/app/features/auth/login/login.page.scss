@@ -1,0 +1,44 @@
+@use '../../../../styles/auth-forms';
+
+.demo {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--mat-sys-outline-variant);
+
+  &__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--mat-sys-on-surface-variant);
+    margin-bottom: 10px;
+
+    code {
+      background: var(--mat-sys-surface-container-high);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+      border: 1px solid var(--mat-sys-outline-variant);
+      background: var(--mat-sys-surface);
+      color: var(--mat-sys-on-surface);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover {
+        border-color: var(--mat-sys-primary);
+        color: var(--mat-sys-primary);
+        background: color-mix(in srgb, var(--mat-sys-primary) 8%, transparent);
+      }
+    }
+  }
+}

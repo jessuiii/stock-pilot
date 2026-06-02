@@ -1,0 +1,75 @@
+<app-page-header title="Purchase Orders" subtitle="Procure stock through an approval workflow">
+  <a *appHasPermission="'purchase_orders:create'" mat-flat-button color="primary" routerLink="/procurement/new">
+    <mat-icon>add</mat-icon>
+    New purchase order
+  </a>
+</app-page-header>
+
+<div class="status-tabs">
+  @for (s of statuses; track s) {
+    <button
+      class="status-tab"
+      [class.status-tab--active]="statusFilter() === s"
+      (click)="setStatus(s)"
+    >
+      {{ s | titlecase }}
+    </button>
+  }
+</div>
+
+<div class="card">
+  @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
+
+  @if (error()) {
+    <div class="state">
+      <mat-icon>cloud_off</mat-icon><p>Couldn’t load purchase orders.</p>
+      <button mat-stroked-button (click)="load()">Retry</button>
+    </div>
+  } @else if (isEmpty()) {
+    <div class="state">
+      <mat-icon>receipt_long</mat-icon><p>No purchase orders here.</p>
+      <a *appHasPermission="'purchase_orders:create'" mat-flat-button color="primary" routerLink="/procurement/new">Create one</a>
+    </div>
+  } @else {
+    <table mat-table [dataSource]="items()" class="table">
+      <ng-container matColumnDef="po_number">
+        <th mat-header-cell *matHeaderCellDef>PO #</th>
+        <td mat-cell *matCellDef="let po">
+          <a class="po-link" [routerLink]="['/procurement', po.id]">{{ po.po_number }}</a>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="vendor">
+        <th mat-header-cell *matHeaderCellDef>Vendor</th>
+        <td mat-cell *matCellDef="let po">{{ po.vendor?.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="warehouse">
+        <th mat-header-cell *matHeaderCellDef>Deliver to</th>
+        <td mat-cell *matCellDef="let po">{{ po.warehouse?.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="items">
+        <th mat-header-cell *matHeaderCellDef class="num">Lines</th>
+        <td mat-cell *matCellDef="let po" class="num">{{ po.items_count }}</td>
+      </ng-container>
+      <ng-container matColumnDef="subtotal">
+        <th mat-header-cell *matHeaderCellDef class="num">Subtotal</th>
+        <td mat-cell *matCellDef="let po" class="num">{{ po.subtotal | money }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let po">
+          <app-status-chip [label]="po.status_meta.label" [tone]="po.status_meta.color" />
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="meta()?.total ?? 0"
+      [pageSize]="meta()?.per_page ?? 20"
+      [pageIndex]="(meta()?.page ?? 1) - 1"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPage($event)"
+    />
+  }
+</div>

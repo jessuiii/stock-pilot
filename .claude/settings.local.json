@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -v)",
+      "Bash(composer --version)",
+      "Bash(npm -v)",
+      "Bash(ng version *)",
+      "Bash(git --version)",
+      "Bash(composer create-project *)",
+      "Bash(php artisan *)",
+      "Bash(composer show *)",
+      "Bash(brew services *)",
+      "Bash(pg_isready)",
+      "Bash(docker --version)",
+      "Bash(php -l bootstrap/app.php)"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+// StockPilot global styles + Material 3 brand theme.
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as brand;
+
+// ---------------------------------------------------------------------------
+// Theme: branded indigo primary / teal secondary / sky tertiary, density -1 for
+// data-dense enterprise screens. Light is default; .dark-theme opts into dark.
+// ---------------------------------------------------------------------------
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
+      ),
+      typography: (
+        plain-family: 'Inter, Roboto, "Helvetica Neue", sans-serif',
+        brand-family: 'Inter, Roboto, "Helvetica Neue", sans-serif',
+      ),
+      density: -1,
+    )
+  );
+
+  // Snackbar tones used by ToastService.
+  --toast-success: #2e7d32;
+  --toast-error: #c62828;
+  --toast-info: #1565c0;
+}
+
+body.dark-theme {
+  color-scheme: dark;
+  @include mat.theme((color: (theme-type: dark)));
+}
+
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--mat-sys-surface-container-lowest);
+  color: var(--mat-sys-on-surface);
+  font:
+    400 14px/1.5 Inter,
+    Roboto,
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// Refined scrollbars (webkit) — subtle, not default-chunky.
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 18%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 30%, transparent);
+  background-clip: padding-box;
+}
+
+// ---------------------------------------------------------------------------
+// Toast styling
+// ---------------------------------------------------------------------------
+.toast-success .mdc-snackbar__surface {
+  background: var(--toast-success) !important;
+}
+.toast-error .mdc-snackbar__surface {
+  background: var(--toast-error) !important;
+}
+.toast-info .mdc-snackbar__surface {
+  background: var(--toast-info) !important;
+}
+.toast-success,
+.toast-error,
+.toast-info {
+  .mdc-snackbar__label,
+  .mat-mdc-snack-bar-action {
+    color: #fff !important;
+  }
+}

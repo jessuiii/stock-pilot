@@ -1,0 +1,103 @@
+<app-page-header title="Inventory" subtitle="Live stock on hand, computed from the immutable ledger">
+  <button *appHasPermission="'inventory:transfer'" mat-stroked-button (click)="openTransfer()">
+    <mat-icon>swap_horiz</mat-icon>
+    Transfer
+  </button>
+  <button *appHasPermission="'inventory:adjust'" mat-flat-button color="primary" (click)="openAdjust()">
+    <mat-icon>tune</mat-icon>
+    Adjust stock
+  </button>
+</app-page-header>
+
+<div class="toolbar">
+  <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [formControl]="search" placeholder="Search product by name or SKU" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="wh">
+    <mat-label>Warehouse</mat-label>
+    <mat-select [formControl]="warehouseFilter">
+      <mat-option [value]="null">All warehouses</mat-option>
+      @for (w of warehouses(); track w.id) {
+        <mat-option [value]="w.id">{{ w.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button
+    mat-stroked-button
+    class="low-toggle"
+    [class.low-toggle--on]="lowOnly()"
+    (click)="toggleLow()"
+  >
+    <mat-icon>{{ lowOnly() ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+    Low stock only
+  </button>
+</div>
+
+<div class="card">
+  @if (loading()) { <mat-progress-bar mode="indeterminate" /> }
+
+  @if (error()) {
+    <div class="state">
+      <mat-icon>cloud_off</mat-icon><p>Couldn’t load stock.</p>
+      <button mat-stroked-button (click)="load()">Retry</button>
+    </div>
+  } @else if (isEmpty()) {
+    <div class="state">
+      <mat-icon>warehouse</mat-icon>
+      <p>No stock records yet.</p>
+      <button *appHasPermission="'inventory:adjust'" mat-flat-button color="primary" (click)="openAdjust()">
+        Record a movement
+      </button>
+    </div>
+  } @else {
+    <table mat-table [dataSource]="items()" class="table">
+      <ng-container matColumnDef="sku">
+        <th mat-header-cell *matHeaderCellDef>SKU</th>
+        <td mat-cell *matCellDef="let r"><span class="mono">{{ r.product?.sku }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="product">
+        <th mat-header-cell *matHeaderCellDef>Product</th>
+        <td mat-cell *matCellDef="let r"><span class="name__main">{{ r.product?.name }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="warehouse">
+        <th mat-header-cell *matHeaderCellDef>Warehouse</th>
+        <td mat-cell *matCellDef="let r">{{ r.warehouse?.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="quantity">
+        <th mat-header-cell *matHeaderCellDef class="num">On hand</th>
+        <td mat-cell *matCellDef="let r" class="num"><strong>{{ r.quantity }}</strong></td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let r">
+          @if (r.is_low) {
+            <app-status-chip label="Low stock" tone="warn" />
+          } @else {
+            <app-status-chip label="In stock" tone="success" />
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let r" class="actions">
+          <button mat-button (click)="openLedger(r)">
+            <mat-icon>history</mat-icon> Ledger
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="meta()?.total ?? 0"
+      [pageSize]="meta()?.per_page ?? 25"
+      [pageIndex]="(meta()?.page ?? 1) - 1"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPage($event)"
+    />
+  }
+</div>

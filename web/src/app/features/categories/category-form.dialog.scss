@@ -1,0 +1,13 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: min(420px, 80vw);
+  padding-top: 6px;
+}
+.form mat-form-field {
+  width: 100%;
+}
+mat-dialog-actions button mat-spinner {
+  margin: 0 auto;
+}

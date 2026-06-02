@@ -1,0 +1,52 @@
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.panel {
+  background: var(--mat-sys-surface);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  padding: 18px 20px;
+
+  h3 {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  &--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.panel--wide .chart-wrap {
+  height: 240px;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,18 @@
+@use '../../../styles/list-page';
+
+.toolbar {
+  flex-wrap: wrap;
+}
+
+.toolbar .wh {
+  width: 220px;
+}
+
+.low-toggle {
+  height: 40px;
+
+  &--on {
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+  }
+}

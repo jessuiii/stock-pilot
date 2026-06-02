@@ -1,0 +1,43 @@
+<app-page-header title="Dashboard" subtitle="Operational overview of inventory, procurement and vendor activity">
+  <button mat-stroked-button (click)="load()"><mat-icon>refresh</mat-icon> Refresh</button>
+</app-page-header>
+
+<section class="kpis">
+  <app-stat-card label="Inventory Value" [value]="(summary()?.inventory_value | money) ?? '—'" icon="payments" tone="primary" hint="At cost, all warehouses" />
+  <app-stat-card label="Low Stock Items" [value]="(summary()?.low_stock_count ?? '—') + ''" icon="warning" tone="warn" hint="At/below reorder point" />
+  <app-stat-card label="Open Purchase Orders" [value]="(summary()?.open_purchase_orders ?? '—') + ''" icon="receipt_long" tone="neutral" hint="Submitted or approved" />
+  <app-stat-card label="MTD Purchases" [value]="(summary()?.mtd_purchases | money) ?? '—'" icon="trending_up" tone="success" hint="Received this month" />
+</section>
+
+<section class="charts">
+  <div class="panel panel--wide">
+    <h3>Stock movement (30 days)</h3>
+    <div class="chart-wrap">
+      @if (hasMovement()) { <app-chart [config]="movementChart()" /> }
+      @else { <p class="muted">No movements in the window.</p> }
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Inventory value by category</h3>
+    <div class="chart-wrap"><app-chart [config]="inventoryValueChart()" /></div>
+  </div>
+
+  <div class="panel">
+    <h3>Monthly purchases</h3>
+    <div class="chart-wrap"><app-chart [config]="monthlyChart()" /></div>
+  </div>
+
+  <div class="panel">
+    <h3>Vendor on-time performance</h3>
+    <div class="chart-wrap">
+      @if (hasVendors()) { <app-chart [config]="vendorChart()" /> }
+      @else { <p class="muted">No received orders yet.</p> }
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Category distribution</h3>
+    <div class="chart-wrap"><app-chart [config]="categoryChart()" /></div>
+  </div>
+</section>

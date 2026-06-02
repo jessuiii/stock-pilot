@@ -1,0 +1,74 @@
+h2[mat-dialog-title] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mono {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, monospace;
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0 0 20px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 500;
+  }
+}
+
+.diff {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+
+  th,
+  td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    vertical-align: top;
+    word-break: break-word;
+  }
+
+  thead th {
+    font-weight: 600;
+    color: var(--mat-sys-on-surface-variant);
+    border-bottom-width: 2px;
+  }
+
+  tbody th[scope='row'] {
+    font-weight: 500;
+    width: 30%;
+  }
+
+  .old {
+    color: var(--mat-sys-error);
+  }
+
+  .new {
+    color: #2e7d32;
+  }
+}
+
+.empty {
+  color: var(--mat-sys-on-surface-variant);
+  margin: 8px 0;
+}

@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Receive {{ po.po_number }}</h2>
+
+<mat-dialog-content>
+  <p class="hint">Enter the quantity received for each line. Partial deliveries are allowed.</p>
+  <form [formGroup]="form">
+    <table class="receive">
+      <thead>
+        <tr><th>Product</th><th class="num">Ordered</th><th class="num">Outstanding</th><th class="num">Receiving</th></tr>
+      </thead>
+      <tbody formArrayName="rows">
+        @for (line of lines; track line.id; let i = $index) {
+          <tr [formGroupName]="i">
+            <td>{{ line.product?.sku }} — {{ line.product?.name }}</td>
+            <td class="num">{{ line.quantity_ordered }}</td>
+            <td class="num">{{ line.quantity_outstanding }}</td>
+            <td class="num">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="qty">
+                <input matInput type="number" min="0" [max]="line.quantity_outstanding" formControlName="quantity_received" />
+              </mat-form-field>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-flat-button color="primary" (click)="submit()" [disabled]="submitting()">
+    @if (submitting()) { <mat-spinner diameter="20" /> } @else { Confirm receipt }
+  </button>
+</mat-dialog-actions>

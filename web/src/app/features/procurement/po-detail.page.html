@@ -1,0 +1,76 @@
+@if (loading() && !po()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (po(); as order) {
+  <app-page-header [title]="order.po_number ?? 'Purchase order'" subtitle="Purchase order detail">
+    <a mat-button routerLink="/procurement"><mat-icon>arrow_back</mat-icon> Back</a>
+    @if (can('edit')) { <button mat-stroked-button (click)="edit()"><mat-icon>edit</mat-icon> Edit</button> }
+    @if (can('submit')) { <button mat-flat-button color="primary" [disabled]="busy()" (click)="act('submit')">Submit</button> }
+    @if (can('approve')) { <button mat-flat-button color="primary" [disabled]="busy()" (click)="act('approve')"><mat-icon>check</mat-icon> Approve</button> }
+    @if (can('receive')) { <button mat-flat-button color="primary" [disabled]="busy()" (click)="receive()"><mat-icon>inventory</mat-icon> Receive</button> }
+    @if (can('close')) { <button mat-flat-button color="primary" [disabled]="busy()" (click)="act('close')">Close</button> }
+    @if (can('cancel')) { <button mat-stroked-button color="warn" [disabled]="busy()" (click)="act('cancel')">Cancel PO</button> }
+  </app-page-header>
+
+  <div class="layout">
+    <div class="main">
+      <div class="card meta">
+        <div class="meta__item"><span class="k">Status</span><app-status-chip [label]="order.status_meta.label" [tone]="order.status_meta.color" /></div>
+        <div class="meta__item"><span class="k">Vendor</span><span class="v">{{ order.vendor?.name }}</span></div>
+        <div class="meta__item"><span class="k">Deliver to</span><span class="v">{{ order.warehouse?.name }}</span></div>
+        <div class="meta__item"><span class="k">Expected</span><span class="v">{{ order.expected_at ? (order.expected_at | date: 'mediumDate') : '—' }}</span></div>
+        <div class="meta__item"><span class="k">Created by</span><span class="v">{{ order.created_by?.name }}</span></div>
+        <div class="meta__item"><span class="k">Approved by</span><span class="v">{{ order.approved_by?.name ?? '—' }}</span></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title">Line items</h3>
+        <table mat-table [dataSource]="order.items ?? []" class="items">
+          <ng-container matColumnDef="product">
+            <th mat-header-cell *matHeaderCellDef>Product</th>
+            <td mat-cell *matCellDef="let it">
+              <span class="mono">{{ it.product?.sku }}</span> · {{ it.product?.name }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="ordered">
+            <th mat-header-cell *matHeaderCellDef class="num">Ordered</th>
+            <td mat-cell *matCellDef="let it" class="num">{{ it.quantity_ordered }}</td>
+          </ng-container>
+          <ng-container matColumnDef="received">
+            <th mat-header-cell *matHeaderCellDef class="num">Received</th>
+            <td mat-cell *matCellDef="let it" class="num">{{ it.quantity_received }}</td>
+          </ng-container>
+          <ng-container matColumnDef="unit_cost">
+            <th mat-header-cell *matHeaderCellDef class="num">Unit cost</th>
+            <td mat-cell *matCellDef="let it" class="num">{{ it.unit_cost | money }}</td>
+          </ng-container>
+          <ng-container matColumnDef="line_total">
+            <th mat-header-cell *matHeaderCellDef class="num">Line total</th>
+            <td mat-cell *matCellDef="let it" class="num">{{ it.line_total | money }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: itemColumns"></tr>
+        </table>
+        <div class="subtotal"><span>Subtotal</span><strong>{{ order.subtotal | money }}</strong></div>
+        @if (order.notes) { <p class="notes"><mat-icon>sticky_note_2</mat-icon> {{ order.notes }}</p> }
+      </div>
+    </div>
+
+    <aside class="card timeline-card">
+      <h3 class="card__title">Workflow timeline</h3>
+      <ol class="timeline">
+        @for (step of order.timeline ?? []; track $index) {
+          <li>
+            <span class="dot"></span>
+            <div>
+              <div class="step">{{ step.to | titlecase }}</div>
+              <div class="when">{{ step.by }} · {{ step.at | date: 'short' }}</div>
+              @if (step.note) { <div class="note">{{ step.note }}</div> }
+            </div>
+          </li>
+        }
+      </ol>
+    </aside>
+  </div>
+}

@@ -1,0 +1,28 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: min(480px, 82vw);
+  padding-top: 6px;
+}
+.form mat-form-field {
+  width: 100%;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.transfer-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.transfer-row .arrow {
+  color: var(--mat-sys-on-surface-variant);
+  margin-top: -18px;
+}
+mat-dialog-actions button mat-spinner {
+  margin: 0 auto;
+}

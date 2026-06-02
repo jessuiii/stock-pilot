@@ -1,0 +1,41 @@
+@use '../../../styles/list-page';
+
+.status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.status-tab {
+  border: 1px solid var(--mat-sys-outline-variant);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface-variant);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: var(--mat-sys-primary);
+  }
+
+  &--active {
+    background: var(--mat-sys-primary);
+    border-color: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+  }
+}
+
+.po-link {
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+  font-family: 'SFMono-Regular', ui-monospace, monospace;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

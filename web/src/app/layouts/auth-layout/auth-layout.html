@@ -1,0 +1,29 @@
+<div class="auth">
+  <!-- Brand / marketing panel -->
+  <aside class="auth__aside">
+    <div class="auth__brand">
+      <span class="auth__mark"><mat-icon>inventory</mat-icon></span>
+      <span class="auth__brand-name">StockPilot</span>
+    </div>
+    <div class="auth__pitch">
+      <h2>Inventory &amp; procurement, under control.</h2>
+      <p>
+        Real-time stock from an immutable ledger, a governed purchase-order workflow,
+        and the analytics to act on both.
+      </p>
+      <ul class="auth__features">
+        <li><mat-icon>receipt_long</mat-icon> Purchase-order approvals</li>
+        <li><mat-icon>warehouse</mat-icon> Multi-warehouse stock ledger</li>
+        <li><mat-icon>insights</mat-icon> Vendor &amp; inventory analytics</li>
+      </ul>
+    </div>
+    <p class="auth__legal">© 2026 StockPilot. All rights reserved.</p>
+  </aside>
+
+  <!-- Form panel -->
+  <main class="auth__panel">
+    <div class="auth__card">
+      <router-outlet />
+    </div>
+  </main>
+</div>

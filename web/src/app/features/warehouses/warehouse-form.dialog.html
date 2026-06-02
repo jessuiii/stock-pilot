@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>{{ isEdit() ? 'Edit warehouse' : 'New warehouse' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.controls.name.hasError('required') && form.controls.name.touched) {
+        <mat-error>Name is required</mat-error>
+      } @else if (form.controls.name.hasError('server')) {
+        <mat-error>{{ form.controls.name.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Location</mat-label>
+      <input matInput formControlName="location" />
+    </mat-form-field>
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Capacity (units)</mat-label>
+        <input matInput type="number" min="0" formControlName="capacity" />
+        @if (form.controls.capacity.hasError('min')) { <mat-error>Must be 0 or more</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Manager</mat-label>
+        <mat-select formControlName="manager_id">
+          <mat-option [value]="null">— None —</mat-option>
+          @for (m of managers(); track m.id) {
+            <mat-option [value]="m.id">{{ m.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="submit()" [disabled]="submitting()">
+    @if (submitting()) { <mat-spinner diameter="20" /> } @else { {{ isEdit() ? 'Save' : 'Create' }} }
+  </button>
+</mat-dialog-actions>

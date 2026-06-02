@@ -1,0 +1,126 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav mode="side" opened class="shell__sidenav">
+    <div class="brand">
+      <span class="brand__mark">
+        <mat-icon>inventory</mat-icon>
+      </span>
+      <div class="brand__text">
+        <span class="brand__name">StockPilot</span>
+        <span class="brand__sub">Inventory &amp; Procurement</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      @for (group of navGroups; track group.heading) {
+        @if (groupVisible(group.items)) {
+          <div class="nav__group">
+            <h3 class="nav__heading">{{ group.heading }}</h3>
+            @for (item of group.items; track item.route) {
+              @if (canSee(item)) {
+                <a
+                  class="nav__item"
+                  [routerLink]="item.route"
+                  routerLinkActive="nav__item--active"
+                >
+                  <mat-icon>{{ item.icon }}</mat-icon>
+                  <span>{{ item.label }}</span>
+                </a>
+              }
+            }
+          </div>
+        }
+      }
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell__content">
+    <mat-toolbar class="topbar">
+      <div class="topbar__search">
+        <mat-icon>search</mat-icon>
+        <input type="text" placeholder="Search products, vendors, POs…" aria-label="Global search" />
+      </div>
+
+      <span class="topbar__spacer"></span>
+
+      <button
+        mat-icon-button
+        [matTooltip]="theme() === 'light' ? 'Dark mode' : 'Light mode'"
+        (click)="toggleTheme()"
+      >
+        <mat-icon>{{ theme() === 'light' ? 'dark_mode' : 'light_mode' }}</mat-icon>
+      </button>
+
+      <button
+        mat-icon-button
+        matTooltip="Notifications"
+        aria-label="Notifications"
+        [matMenuTriggerFor]="notifMenu"
+        (menuOpened)="onBellOpened()"
+      >
+        <mat-icon [matBadge]="unreadCount() || null" matBadgeColor="warn" matBadgeSize="small">
+          notifications
+        </mat-icon>
+      </button>
+
+      <mat-menu #notifMenu="matMenu" class="notif-menu" xPosition="before">
+        <div class="notif" (click)="$event.stopPropagation()">
+          <div class="notif__head">
+            <span>Notifications</span>
+            @if (unreadCount() > 0) {
+              <button mat-button (click)="notifications.markAllRead()">Mark all read</button>
+            }
+          </div>
+          @if (notifications.loading() && notifications.items().length === 0) {
+            <div class="notif__empty">Loading…</div>
+          } @else if (notifications.items().length === 0) {
+            <div class="notif__empty"><mat-icon>notifications_none</mat-icon><span>You’re all caught up</span></div>
+          } @else {
+            <div class="notif__list">
+              @for (n of notifications.items(); track n.id) {
+                <a
+                  class="notif__item"
+                  [class.notif__item--unread]="!n.read"
+                  [routerLink]="n.link"
+                  (click)="openNotification(n)"
+                >
+                  <span class="notif__dot" [class.notif__dot--on]="!n.read"></span>
+                  <span class="notif__body">
+                    <span class="notif__title">{{ n.title }}</span>
+                    <span class="notif__msg">{{ n.message }}</span>
+                    <span class="notif__time">{{ n.created_at | date: 'short' }}</span>
+                  </span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      </mat-menu>
+
+      <button mat-button class="topbar__user" [matMenuTriggerFor]="userMenu">
+        <span class="avatar">{{ initials }}</span>
+        <span class="topbar__user-meta">
+          <span class="topbar__user-name">{{ user()?.name }}</span>
+          <span class="topbar__user-role">{{ user()?.roles?.[0] }}</span>
+        </span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu">
+        <a mat-menu-item routerLink="/account/password">
+          <mat-icon>lock</mat-icon><span>Change password</span>
+        </a>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon><span>Sign out</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    @if (loading.isLoading()) {
+      <mat-progress-bar mode="indeterminate" class="topbar__progress" />
+    }
+
+    <main class="page">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

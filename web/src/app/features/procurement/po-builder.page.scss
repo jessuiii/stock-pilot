@@ -1,0 +1,102 @@
+@use '../../../styles/auth-forms';
+
+.card {
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.header-grid mat-form-field,
+.full {
+  width: 100%;
+}
+
+.lines-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--mat-sys-on-surface-variant);
+    padding: 4px 8px;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 4px 8px;
+    vertical-align: top;
+  }
+
+  .w-num {
+    width: 130px;
+    text-align: right;
+  }
+  .w-prod {
+    width: auto;
+  }
+}
+
+.cell {
+  width: 100%;
+}
+.cell.num input {
+  text-align: right;
+}
+
+.line-total {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  padding-top: 18px !important;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  span {
+    color: var(--mat-sys-on-surface-variant);
+  }
+  strong {
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .header-grid {
+    grid-template-columns: 1fr;
+  }
+}

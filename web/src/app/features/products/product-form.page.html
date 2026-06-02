@@ -1,0 +1,87 @@
+<app-page-header
+  [title]="isEdit() ? 'Edit product' : 'New product'"
+  [subtitle]="isEdit() ? 'Update catalog details' : 'Add an item to your catalog'"
+/>
+
+<mat-card class="card" appearance="outlined">
+  @if (formError(); as error) {
+    <div class="form-alert" role="alert">
+      <mat-icon>error_outline</mat-icon><span>{{ error }}</span>
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="grid">
+      <mat-form-field appearance="outline">
+        <mat-label>SKU</mat-label>
+        <input matInput formControlName="sku" />
+        @if (form.controls.sku.hasError('required') && form.controls.sku.touched) {
+          <mat-error>SKU is required</mat-error>
+        } @else if (form.controls.sku.hasError('server')) {
+          <mat-error>{{ form.controls.sku.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Barcode</mat-label>
+        <input matInput formControlName="barcode" />
+        @if (form.controls.barcode.hasError('server')) {
+          <mat-error>{{ form.controls.barcode.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" />
+        @if (form.controls.name.hasError('required') && form.controls.name.touched) {
+          <mat-error>Name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="3" formControlName="description"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category_id">
+          @for (c of categories(); track c.id) {
+            <mat-option [value]="c.id">{{ c.name }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.category_id.hasError('required') && form.controls.category_id.touched) {
+          <mat-error>Category is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Reorder threshold</mat-label>
+        <input matInput type="number" min="0" formControlName="reorder_threshold" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cost price</mat-label>
+        <span matTextPrefix>$&nbsp;</span>
+        <input matInput type="number" min="0" step="0.01" formControlName="cost_price" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Selling price</mat-label>
+        <span matTextPrefix>$&nbsp;</span>
+        <input matInput type="number" min="0" step="0.01" formControlName="selling_price" />
+      </mat-form-field>
+
+      <div class="toggle col-span">
+        <mat-slide-toggle formControlName="is_active">Active (available for stocking &amp; sale)</mat-slide-toggle>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-button type="button" (click)="cancel()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+        @if (submitting()) { <mat-spinner diameter="20" /> } @else { {{ isEdit() ? 'Save changes' : 'Create product' }} }
+      </button>
+    </div>
+  </form>
+</mat-card>

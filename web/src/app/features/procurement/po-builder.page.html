@@ -1,0 +1,97 @@
+<app-page-header
+  [title]="isEdit() ? 'Edit purchase order' : 'New purchase order'"
+  subtitle="Order stock from a vendor"
+/>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  @if (formError(); as error) {
+    <div class="form-alert" role="alert"><mat-icon>error_outline</mat-icon><span>{{ error }}</span></div>
+  }
+
+  <mat-card class="card" appearance="outlined">
+    <div class="header-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Vendor</mat-label>
+        <mat-select formControlName="vendor_id">
+          @for (v of vendors(); track v.id) { <mat-option [value]="v.id">{{ v.name }}</mat-option> }
+        </mat-select>
+        @if (form.controls.vendor_id.hasError('required') && form.controls.vendor_id.touched) { <mat-error>Required</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Deliver to warehouse</mat-label>
+        <mat-select formControlName="warehouse_id">
+          @for (w of warehouses(); track w.id) { <mat-option [value]="w.id">{{ w.name }}</mat-option> }
+        </mat-select>
+        @if (form.controls.warehouse_id.hasError('required') && form.controls.warehouse_id.touched) { <mat-error>Required</mat-error> }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Expected date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="expected_at" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Notes</mat-label>
+      <input matInput formControlName="notes" />
+    </mat-form-field>
+  </mat-card>
+
+  <mat-card class="card" appearance="outlined">
+    <div class="lines-head">
+      <h3>Line items</h3>
+      <button type="button" mat-stroked-button (click)="addRow()"><mat-icon>add</mat-icon> Add line</button>
+    </div>
+
+    <table class="lines">
+      <thead>
+        <tr><th class="w-prod">Product</th><th class="w-num">Qty</th><th class="w-num">Unit cost</th><th class="w-num">Line total</th><th></th></tr>
+      </thead>
+      <tbody formArrayName="items">
+        @for (group of items.controls; track group; let i = $index) {
+          <tr [formGroupName]="i">
+            <td>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="cell">
+                <mat-select formControlName="product_id" (selectionChange)="onProductSelected(group, $event.value)" placeholder="Select product">
+                  @for (p of products(); track p.id) { <mat-option [value]="p.id">{{ p.sku }} — {{ p.name }}</mat-option> }
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="cell num">
+                <input matInput type="number" min="1" formControlName="quantity" />
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="cell num">
+                <span matTextPrefix>$&nbsp;</span>
+                <input matInput type="number" min="0" step="0.01" formControlName="unit_cost" />
+              </mat-form-field>
+            </td>
+            <td class="line-total">{{ lineTotal(group) | money }}</td>
+            <td>
+              <button type="button" mat-icon-button (click)="removeRow(i)" [disabled]="items.length === 1" aria-label="Remove line">
+                <mat-icon>close</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="subtotal">
+      <span>Subtotal</span>
+      <strong>{{ subtotal() | money }}</strong>
+    </div>
+  </mat-card>
+
+  <div class="actions">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+      @if (submitting()) { <mat-spinner diameter="20" /> } @else { {{ isEdit() ? 'Save changes' : 'Create draft' }} }
+    </button>
+  </div>
+</form>
